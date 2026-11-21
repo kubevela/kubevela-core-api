@@ -28,43 +28,39 @@ type FakeCoreV1beta1 struct {
 }
 
 func (c *FakeCoreV1beta1) Applications(namespace string) v1beta1.ApplicationInterface {
-	return newFakeApplications(c, namespace)
+	return &FakeApplications{c, namespace}
 }
 
 func (c *FakeCoreV1beta1) ApplicationRevisions(namespace string) v1beta1.ApplicationRevisionInterface {
-	return newFakeApplicationRevisions(c, namespace)
+	return &FakeApplicationRevisions{c, namespace}
 }
 
 func (c *FakeCoreV1beta1) ComponentDefinitions(namespace string) v1beta1.ComponentDefinitionInterface {
-	return newFakeComponentDefinitions(c, namespace)
+	return &FakeComponentDefinitions{c, namespace}
 }
 
 func (c *FakeCoreV1beta1) DefinitionRevisions(namespace string) v1beta1.DefinitionRevisionInterface {
-	return newFakeDefinitionRevisions(c, namespace)
+	return &FakeDefinitionRevisions{c, namespace}
 }
 
 func (c *FakeCoreV1beta1) PolicyDefinitions(namespace string) v1beta1.PolicyDefinitionInterface {
-	return newFakePolicyDefinitions(c, namespace)
+	return &FakePolicyDefinitions{c, namespace}
 }
 
 func (c *FakeCoreV1beta1) ResourceTrackers(namespace string) v1beta1.ResourceTrackerInterface {
-	return newFakeResourceTrackers(c, namespace)
-}
-
-func (c *FakeCoreV1beta1) SourceDefinitions(namespace string) v1beta1.SourceDefinitionInterface {
-	return newFakeSourceDefinitions(c, namespace)
+	return &FakeResourceTrackers{c, namespace}
 }
 
 func (c *FakeCoreV1beta1) TraitDefinitions(namespace string) v1beta1.TraitDefinitionInterface {
-	return newFakeTraitDefinitions(c, namespace)
+	return &FakeTraitDefinitions{c, namespace}
 }
 
 func (c *FakeCoreV1beta1) WorkflowStepDefinitions(namespace string) v1beta1.WorkflowStepDefinitionInterface {
-	return newFakeWorkflowStepDefinitions(c, namespace)
+	return &FakeWorkflowStepDefinitions{c, namespace}
 }
 
 func (c *FakeCoreV1beta1) WorkloadDefinitions(namespace string) v1beta1.WorkloadDefinitionInterface {
-	return newFakeWorkloadDefinitions(c, namespace)
+	return &FakeWorkloadDefinitions{c, namespace}
 }
 
 // RESTClient returns a RESTClient that is used to communicate

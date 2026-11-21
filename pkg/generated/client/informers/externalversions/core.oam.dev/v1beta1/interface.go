@@ -24,25 +24,23 @@ import (
 // Interface provides access to all the informers in this group version.
 type Interface interface {
 	// Applications returns a ApplicationInformer.
-	Applications() TypedApplicationInformer
+	Applications() ApplicationInformer
 	// ApplicationRevisions returns a ApplicationRevisionInformer.
-	ApplicationRevisions() TypedApplicationRevisionInformer
+	ApplicationRevisions() ApplicationRevisionInformer
 	// ComponentDefinitions returns a ComponentDefinitionInformer.
-	ComponentDefinitions() TypedComponentDefinitionInformer
+	ComponentDefinitions() ComponentDefinitionInformer
 	// DefinitionRevisions returns a DefinitionRevisionInformer.
-	DefinitionRevisions() TypedDefinitionRevisionInformer
+	DefinitionRevisions() DefinitionRevisionInformer
 	// PolicyDefinitions returns a PolicyDefinitionInformer.
-	PolicyDefinitions() TypedPolicyDefinitionInformer
+	PolicyDefinitions() PolicyDefinitionInformer
 	// ResourceTrackers returns a ResourceTrackerInformer.
-	ResourceTrackers() TypedResourceTrackerInformer
-	// SourceDefinitions returns a SourceDefinitionInformer.
-	SourceDefinitions() TypedSourceDefinitionInformer
+	ResourceTrackers() ResourceTrackerInformer
 	// TraitDefinitions returns a TraitDefinitionInformer.
-	TraitDefinitions() TypedTraitDefinitionInformer
+	TraitDefinitions() TraitDefinitionInformer
 	// WorkflowStepDefinitions returns a WorkflowStepDefinitionInformer.
-	WorkflowStepDefinitions() TypedWorkflowStepDefinitionInformer
+	WorkflowStepDefinitions() WorkflowStepDefinitionInformer
 	// WorkloadDefinitions returns a WorkloadDefinitionInformer.
-	WorkloadDefinitions() TypedWorkloadDefinitionInformer
+	WorkloadDefinitions() WorkloadDefinitionInformer
 }
 
 type version struct {
@@ -56,52 +54,47 @@ func New(f internalinterfaces.SharedInformerFactory, namespace string, tweakList
 	return &version{factory: f, namespace: namespace, tweakListOptions: tweakListOptions}
 }
 
-// Applications returns a TypedApplicationInformer.
-func (v *version) Applications() TypedApplicationInformer {
+// Applications returns a ApplicationInformer.
+func (v *version) Applications() ApplicationInformer {
 	return &applicationInformer{factory: v.factory, namespace: v.namespace, tweakListOptions: v.tweakListOptions}
 }
 
-// ApplicationRevisions returns a TypedApplicationRevisionInformer.
-func (v *version) ApplicationRevisions() TypedApplicationRevisionInformer {
+// ApplicationRevisions returns a ApplicationRevisionInformer.
+func (v *version) ApplicationRevisions() ApplicationRevisionInformer {
 	return &applicationRevisionInformer{factory: v.factory, namespace: v.namespace, tweakListOptions: v.tweakListOptions}
 }
 
-// ComponentDefinitions returns a TypedComponentDefinitionInformer.
-func (v *version) ComponentDefinitions() TypedComponentDefinitionInformer {
+// ComponentDefinitions returns a ComponentDefinitionInformer.
+func (v *version) ComponentDefinitions() ComponentDefinitionInformer {
 	return &componentDefinitionInformer{factory: v.factory, namespace: v.namespace, tweakListOptions: v.tweakListOptions}
 }
 
-// DefinitionRevisions returns a TypedDefinitionRevisionInformer.
-func (v *version) DefinitionRevisions() TypedDefinitionRevisionInformer {
+// DefinitionRevisions returns a DefinitionRevisionInformer.
+func (v *version) DefinitionRevisions() DefinitionRevisionInformer {
 	return &definitionRevisionInformer{factory: v.factory, namespace: v.namespace, tweakListOptions: v.tweakListOptions}
 }
 
-// PolicyDefinitions returns a TypedPolicyDefinitionInformer.
-func (v *version) PolicyDefinitions() TypedPolicyDefinitionInformer {
+// PolicyDefinitions returns a PolicyDefinitionInformer.
+func (v *version) PolicyDefinitions() PolicyDefinitionInformer {
 	return &policyDefinitionInformer{factory: v.factory, namespace: v.namespace, tweakListOptions: v.tweakListOptions}
 }
 
-// ResourceTrackers returns a TypedResourceTrackerInformer.
-func (v *version) ResourceTrackers() TypedResourceTrackerInformer {
+// ResourceTrackers returns a ResourceTrackerInformer.
+func (v *version) ResourceTrackers() ResourceTrackerInformer {
 	return &resourceTrackerInformer{factory: v.factory, namespace: v.namespace, tweakListOptions: v.tweakListOptions}
 }
 
-// SourceDefinitions returns a TypedSourceDefinitionInformer.
-func (v *version) SourceDefinitions() TypedSourceDefinitionInformer {
-	return &sourceDefinitionInformer{factory: v.factory, namespace: v.namespace, tweakListOptions: v.tweakListOptions}
-}
-
-// TraitDefinitions returns a TypedTraitDefinitionInformer.
-func (v *version) TraitDefinitions() TypedTraitDefinitionInformer {
+// TraitDefinitions returns a TraitDefinitionInformer.
+func (v *version) TraitDefinitions() TraitDefinitionInformer {
 	return &traitDefinitionInformer{factory: v.factory, namespace: v.namespace, tweakListOptions: v.tweakListOptions}
 }
 
-// WorkflowStepDefinitions returns a TypedWorkflowStepDefinitionInformer.
-func (v *version) WorkflowStepDefinitions() TypedWorkflowStepDefinitionInformer {
+// WorkflowStepDefinitions returns a WorkflowStepDefinitionInformer.
+func (v *version) WorkflowStepDefinitions() WorkflowStepDefinitionInformer {
 	return &workflowStepDefinitionInformer{factory: v.factory, namespace: v.namespace, tweakListOptions: v.tweakListOptions}
 }
 
-// WorkloadDefinitions returns a TypedWorkloadDefinitionInformer.
-func (v *version) WorkloadDefinitions() TypedWorkloadDefinitionInformer {
+// WorkloadDefinitions returns a WorkloadDefinitionInformer.
+func (v *version) WorkloadDefinitions() WorkloadDefinitionInformer {
 	return &workloadDefinitionInformer{factory: v.factory, namespace: v.namespace, tweakListOptions: v.tweakListOptions}
 }
