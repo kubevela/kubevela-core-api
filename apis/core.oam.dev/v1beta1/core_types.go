@@ -107,6 +107,36 @@ type TraitDefinitionSpec struct {
 	// Reference to the CustomResourceDefinition that defines this trait kind.
 	Reference common.DefinitionReference `json:"definitionRef,omitempty"`
 
+	// Extends names a TraitDefinition this one builds on. The parent renders
+	// with the parameters this definition's template passes it in its `$super`
+	// block; this definition declares parameters of its own and does not
+	// inherit the parent's. It adds to what the parent renders and never
+	// changes it: its patch, patchOutputs, outputs and processing merge onto
+	// the parent's, and a field the parent set is changed only through
+	// `$super`. One of the parent's outputs may be left out with
+	// `$inherit: {outputs: {<name>: false}}`, and one of its patchOutputs with
+	// `$inherit: {patchOutputs: {<name>: false}}`, unless the parent marks it
+	// `+required`, and a field the parent marks `+final` takes no additions.
+	//
+	// A DefinitionRevision may be named to pin the parent, as in "gateway@v2";
+	// an unqualified name tracks whatever is current. The ancestors a render
+	// resolved are recorded in the ApplicationRevision, so an application keeps
+	// rendering the same way after a parent changes.
+	//
+	// +optional
+	Extends string `json:"extends,omitempty"`
+
+	// Abstract marks this definition as one that may only be extended, never
+	// named directly by an Application. A base that applies a platform's rules
+	// is not something to use as-is, and saying so here is what makes the
+	// definitions built on it the only way through.
+	//
+	// It is not inherited: a definition that extends an abstract one is usable
+	// unless it marks itself abstract too.
+	//
+	// +optional
+	Abstract bool `json:"abstract,omitempty"`
+
 	// Revision indicates whether a trait is aware of component revision
 	// +optional
 	RevisionEnabled bool `json:"revisionEnabled,omitempty"`
@@ -179,6 +209,24 @@ type TraitDefinitionSpec struct {
 
 	// +optional
 	Version string `json:"version,omitempty"`
+
+	// Crate names the crate this definition was published in, for example
+	// "s3". It identifies a versioned definition on the spec itself, not only
+	// through labels. Set it together with apiVersion, or leave both empty.
+	// +optional
+	Crate string `json:"crate,omitempty"`
+
+	// APIVersion is the API line of the crate this definition belongs to, for
+	// example "v1" or "v1beta2". Set it together with crate, or leave both empty.
+	// +kubebuilder:validation:Pattern=`^v\d+(alpha\d+|beta\d+)?$`
+	// +optional
+	APIVersion string `json:"apiVersion,omitempty"`
+
+	// Restrictions limits where this definition may be used. Absent or empty means
+	// usable anywhere. A non-empty block overrides the
+	// definition.oam.dev/restrict-namespaces annotation.
+	// +optional
+	Restrictions *common.DefinitionRestrictions `json:"restrictions,omitempty"`
 }
 
 // StageType describes how the manifests should be dispatched.
@@ -237,6 +285,10 @@ func (td *TraitDefinition) SetConditions(c ...condition.Condition) {
 func (td *TraitDefinition) GetCondition(conditionType condition.ConditionType) condition.Condition {
 	return td.Status.GetCondition(conditionType)
 }
+
+// GetCrate returns the crate this definition was published in, or "" for a
+// legacy, non-crate definition.
+func (td *TraitDefinition) GetCrate() string { return td.Spec.Crate }
 
 // +kubebuilder:object:root=true
 // +k8s:deepcopy-gen:interfaces=k8s.io/apimachinery/pkg/runtime.Object

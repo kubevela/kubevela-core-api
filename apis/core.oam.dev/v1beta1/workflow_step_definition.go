@@ -36,6 +36,24 @@ type WorkflowStepDefinitionSpec struct {
 
 	// +optional
 	Version string `json:"version,omitempty"`
+
+	// Crate names the crate this definition was published in, for example
+	// "s3". It identifies a versioned definition on the spec itself, not only
+	// through labels. Set it together with apiVersion, or leave both empty.
+	// +optional
+	Crate string `json:"crate,omitempty"`
+
+	// APIVersion is the API line of the crate this definition belongs to, for
+	// example "v1" or "v1beta2". Set it together with crate, or leave both empty.
+	// +kubebuilder:validation:Pattern=`^v\d+(alpha\d+|beta\d+)?$`
+	// +optional
+	APIVersion string `json:"apiVersion,omitempty"`
+
+	// Restrictions limits where this definition may be used. Absent or empty means
+	// usable anywhere. A non-empty block overrides the
+	// definition.oam.dev/restrict-namespaces annotation.
+	// +optional
+	Restrictions *common.DefinitionRestrictions `json:"restrictions,omitempty"`
 }
 
 // WorkflowStepDefinitionStatus is the status of WorkflowStepDefinition
@@ -74,6 +92,10 @@ type WorkflowStepDefinition struct {
 	Spec   WorkflowStepDefinitionSpec   `json:"spec,omitempty"`
 	Status WorkflowStepDefinitionStatus `json:"status,omitempty"`
 }
+
+// GetCrate returns the crate this definition was published in, or "" for a
+// legacy, non-crate definition.
+func (wd *WorkflowStepDefinition) GetCrate() string { return wd.Spec.Crate }
 
 // +kubebuilder:object:root=true
 // +k8s:deepcopy-gen:interfaces=k8s.io/apimachinery/pkg/runtime.Object
